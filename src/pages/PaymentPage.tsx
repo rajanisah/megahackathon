@@ -1,14 +1,13 @@
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Upload, CheckCircle2, AlertCircle } from "lucide-react";
+import { Upload, CheckCircle2, AlertCircle, QrCode } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
-import QRImage from "@/assets/QR.jpeg";
 
 const PaymentPage = () => {
   const navigate = useNavigate();
@@ -168,15 +167,12 @@ const PaymentPage = () => {
                 </CardDescription>
               </CardHeader>
               <CardContent className="flex flex-col items-center">
-                <div className="bg-white p-4 rounded-lg mb-4">
-                  <img 
-                    src={QRImage} 
-                    alt="Payment QR Code" 
-                    className="w-64 h-64 object-contain"
-                  />
+                <div className="bg-muted/40 p-8 rounded-lg mb-4 flex flex-col items-center justify-center border border-primary/30 w-64 h-64">
+                  <QrCode className="w-24 h-24 text-primary animate-pulse mb-3" />
+                  <p className="text-xs text-muted-foreground text-center font-mono">PAYMENT VIA OFFICIAL PORTAL</p>
                 </div>
                 <div className="text-center text-gray-300 space-y-2">
-                  <p className="font-semibold text-lg">Registration Fee: ₹250</p>
+                  <p className="font-semibold text-lg">Registration Free / Sponsored</p>
                   <p className="text-sm text-gray-400">per team</p>
                 </div>
               </CardContent>
