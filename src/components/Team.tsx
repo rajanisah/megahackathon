@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Linkedin, Github, User } from "lucide-react";
+import { Linkedin, Github, Instagram, User } from "lucide-react";
 import developerImg from "../assets/developer-square.png";
 
 const team = [
@@ -8,35 +8,55 @@ const team = [
     role: "Lead Developer",
     image: developerImg,
     imagePosition: "object-[center_15%]",
-    social: { github: "https://github.com/rajanisah/" },
+    social: {
+      linkedin: "#",
+      github: "https://github.com/rajanisah/",
+      instagram: "#",
+    },
   },
   {
     name: "",
     role: "Lead Organizer",
     image: null,
     imagePosition: "object-center",
-    social: {},
+    social: {
+      linkedin: "#",
+      github: "#",
+      instagram: "#",
+    },
   },
   {
     name: "",
     role: "Technical Head",
     image: null,
     imagePosition: "object-center",
-    social: {},
+    social: {
+      linkedin: "#",
+      github: "#",
+      instagram: "#",
+    },
   },
   {
     name: "",
     role: "Operations Lead",
     image: null,
     imagePosition: "object-center",
-    social: {},
+    social: {
+      linkedin: "#",
+      github: "#",
+      instagram: "#",
+    },
   },
   {
     name: "",
     role: "Marketing Head",
     image: null,
     imagePosition: "object-center",
-    social: {},
+    social: {
+      linkedin: "#",
+      github: "#",
+      instagram: "#",
+    },
   },
 ];
 
@@ -107,29 +127,23 @@ const Team = () => {
                 )}
               </div>
 
-              <div className="flex justify-center gap-4 mt-auto pt-2 min-h-[40px]">
-                {member.social?.linkedin && (
+              <div className="flex justify-center gap-3 mt-auto pt-2 min-h-[40px]">
+                {[
+                  { icon: Linkedin, href: member.social.linkedin },
+                  { icon: Github, href: member.social.github },
+                  { icon: Instagram, href: member.social.instagram },
+                ].map((social, i) => (
                   <motion.a
-                    href={member.social.linkedin}
-                    target="_blank"
+                    key={i}
+                    href={social.href || "#"}
+                    target={social.href && social.href !== "#" ? "_blank" : undefined}
                     rel="noreferrer"
                     whileHover={{ scale: 1.2, y: -3 }}
                     className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
                   >
-                    <Linkedin className="w-4 h-4" />
+                    <social.icon className="w-4 h-4" />
                   </motion.a>
-                )}
-                {member.social?.github && (
-                  <motion.a
-                    href={member.social.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    whileHover={{ scale: 1.2, y: -3 }}
-                    className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
-                  >
-                    <Github className="w-4 h-4" />
-                  </motion.a>
-                )}
+                ))}
               </div>
             </motion.div>
           ))}
