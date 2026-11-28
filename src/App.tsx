@@ -6,10 +6,14 @@ import AdminLogin from "./pages/AdminLogin";
 import PaymentPage from "./pages/PaymentPage";
 import NotFound from "./pages/NotFound";
 import GlobalButterflyLayer from "./components/GlobalButterflyLayer";
+import CinematicBootSplash from "./components/CinematicBootSplash";
 
 function App() {
   return (
     <Router>
+      {/* Cinematic AI Boot-Up Splash Screen */}
+      <CinematicBootSplash />
+
       {/* Global Interactive Neon Butterfly Animation Layer */}
       <GlobalButterflyLayer />
 
