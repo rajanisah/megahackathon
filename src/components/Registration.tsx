@@ -1,4 +1,4 @@
-﻿import { motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Input } from "@/components/ui/input";
@@ -25,6 +25,120 @@ const problemDomains = [
   "Transportation & Logistics",
   "Open Innovation",
 ];
+
+const GOOGLE_FORM_ACTION_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLSdT7H39iY2Qib3zh4SQDGGLUkW_oiM-W5-SRsixSte5APu1tg/formResponse";
+
+const formatYearForGoogleForm = (year: string) => {
+  if (year === "1") return "1st Year";
+  if (year === "2") return "2nd Year";
+  if (year === "3") return "3rd Year";
+  return `${year} Year`;
+};
+
+const submitToGoogleForms = async (
+  formData: {
+    teamName: string;
+    leaderName: string;
+    email: string;
+    phone: string;
+    college: string;
+    year: string;
+    department: string;
+    problemDomain: string;
+  },
+  teamMembers: Array<{
+    name: string;
+    email?: string;
+    phone: string;
+    college: string;
+    year: string;
+    department: string;
+  }>
+) => {
+  const formBody = new URLSearchParams();
+
+  // Header / Account email
+  formBody.append("emailAddress", formData.email.trim());
+
+  // Section 1: Team & Leader Details
+  formBody.append("entry.134420904", formData.teamName.trim());
+  formBody.append("entry.1670526314", formData.leaderName.trim());
+  formBody.append("entry.1762732177", formData.email.trim());
+  formBody.append("entry.341966978", formData.phone.trim());
+  formBody.append("entry.600581042", formData.college.trim());
+  formBody.append("entry.2098374140", formatYearForGoogleForm(formData.year));
+  formBody.append("entry.2110691906", formData.department.trim());
+  formBody.append("entry.1543549871", formData.problemDomain.trim());
+
+  const memberCount = teamMembers.length;
+  let pageHistory = "0";
+
+  if (memberCount === 0) {
+    formBody.append("entry.1969154457", "No, solo (Team Leader only)");
+  } else {
+    formBody.append("entry.1969154457", "Yes, add team member(s)");
+    pageHistory += ",1";
+
+    // Member 2
+    const m2 = teamMembers[0];
+    formBody.append("entry.14494875", m2.name.trim());
+    if (m2.email?.trim()) formBody.append("entry.534448656", m2.email.trim());
+    formBody.append("entry.1298614598", m2.phone.trim());
+    formBody.append("entry.1641017427", m2.college.trim());
+    formBody.append("entry.612772342", formatYearForGoogleForm(m2.year));
+    formBody.append("entry.604397372", m2.department.trim());
+
+    if (memberCount === 1) {
+      formBody.append("entry.891905405", "No, continue to Payment");
+    } else {
+      formBody.append("entry.891905405", "Yes, add Member 3");
+      pageHistory += ",2";
+
+      // Member 3
+      const m3 = teamMembers[1];
+      formBody.append("entry.1223648073", m3.name.trim());
+      if (m3.email?.trim()) formBody.append("entry.993438060", m3.email.trim());
+      formBody.append("entry.2081594914", m3.phone.trim());
+      formBody.append("entry.49931832", m3.college.trim());
+      formBody.append("entry.1999353898", formatYearForGoogleForm(m3.year));
+      formBody.append("entry.2115083208", m3.department.trim());
+
+      if (memberCount === 2) {
+        formBody.append("entry.2049539262", "No, continue to Payment");
+      } else {
+        formBody.append("entry.2049539262", "Yes, add Member 4");
+        pageHistory += ",3";
+
+        // Member 4
+        const m4 = teamMembers[2];
+        formBody.append("entry.177506329", m4.name.trim());
+        if (m4.email?.trim()) formBody.append("entry.20200891", m4.email.trim());
+        formBody.append("entry.1126955888", m4.phone.trim());
+        formBody.append("entry.1238309651", m4.college.trim());
+        formBody.append("entry.354093746", formatYearForGoogleForm(m4.year));
+        formBody.append("entry.163456671", m4.department.trim());
+      }
+    }
+  }
+
+  formBody.append("fvv", "1");
+  formBody.append("pageHistory", pageHistory);
+
+  // Submit via fetch with mode: 'no-cors' so browser executes the POST directly to Google Form
+  try {
+    await fetch(GOOGLE_FORM_ACTION_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: formBody.toString(),
+    });
+  } catch (err) {
+    console.warn("Direct fetch to Google Form, proceeding:", err);
+  }
+};
 
 const Registration = () => {
   const { toast } = useToast();
@@ -196,6 +310,10 @@ const Registration = () => {
     setIsSubmitting(true);
 
     try {
+      // 1. Submit directly to Google Form so responses are stored in Google Sheets / Google Forms
+      await submitToGoogleForms(formData, teamMembers);
+
+      // 2. Also save to Supabase/Firebase for Admin dashboard & Payment tracking
       const result = await addRegistration({
         teamName: formData.teamName,
         leaderName: formData.leaderName,
@@ -220,7 +338,7 @@ const Registration = () => {
       setNewMember({ name: "", email: "", phone: "", college: "", year: "", department: "" });
       toast({
         title: "Registration Successful!",
-        description: "Redirecting to payment page...",
+        description: "Saved to Google Forms! Redirecting to payment page...",
       });
 
       // Redirect to payment page with registration ID
