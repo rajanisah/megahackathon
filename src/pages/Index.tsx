@@ -8,10 +8,14 @@ import Sponsors from "@/components/Sponsors";
 import Team from "@/components/Team";
 import Registration from "@/components/Registration";
 import Footer from "@/components/Footer";
+import StarfieldBackground from "@/components/StarfieldBackground";
 
 const Index = () => {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen relative overflow-x-hidden">
+      {/* Global Starfield & Cosmic Shooting Star Animation */}
+      <StarfieldBackground />
+
       <Navbar />
       <Hero />
       <About />
