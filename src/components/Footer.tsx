@@ -64,17 +64,13 @@ const Footer = () => {
             <ul className="space-y-3">
               <li className="flex items-center gap-3 text-muted-foreground">
                 <Mail className="w-4 h-4 text-primary" />
-                <a href="mailto:contact@zayathon.com" className="hover:text-primary transition-colors">
-                  zayacodehub@gmail.com
+                <a href="mailto:megaeducation20@gmail.com" className="hover:text-primary transition-colors">
+                  megaeducation20@gmail.com
                 </a>
-              </li>
-              <li className="flex items-center gap-3 text-muted-foreground">
-                <Phone className="w-4 h-4 text-primary" />
-                <span>+917033399183</span>
               </li>
               <li className="flex items-start gap-3 text-muted-foreground">
                 <MapPin className="w-4 h-4 text-primary mt-1" />
-                <span>SONA COLLEGE OF TECHNOLOGY,<br />SALEM TAMIL NADU, India</span>
+                <span>Affiliated with Faculty of Engineering, Purbanchal University<br />Kumaripati, Lalitpur, Nepal</span>
               </li>
             </ul>
           </div>

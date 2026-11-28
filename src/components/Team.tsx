@@ -1,33 +1,36 @@
 import { motion } from "framer-motion";
-import { Linkedin, Twitter, Github } from "lucide-react";
-import organizer1 from "../assets/organizer-1.jpg";
-import organizer2 from "../assets/organizer-2.jpeg";
-import organizer3 from "../assets/organizer-3.jpeg";
-import organizer4 from "../assets/organizer-4.jpg";
+import { Linkedin, Github, User } from "lucide-react";
+import developerImg from "../assets/Professional Developer Portrait.png";
 
 const team = [
   {
+    name: "Developer",
+    role: "Lead Developer",
+    image: developerImg,
+    social: { linkedin: "#", github: "#" },
+  },
+  {
     name: "Rahul Kumar Yadav",
     role: "Lead Organizer",
-    image: organizer1,
+    image: null,
     social: { linkedin: "https://linkedin.com/in/rahul-kumar-yadav-909a95320", github: "https://github.com/rjrahulyadav" },
   },
   {
     name: "Aditya Chaurasiya",
     role: "Technical Head",
-    image: organizer2,
+    image: null,
     social: { linkedin: "https://linkedin.com/in/adityachaurasiya7", github: "https://github.com/aditya84ya" },
   },
   {
     name: "Akash Adhikari",
     role: "Operations Lead",
-    image: organizer3,
+    image: null,
     social: { linkedin: "https://linkedin.com/in/akash-adhikari-64a5a9328",  github: "https://github.com/akashahir798" },
   },
   {
     name: "Shivshankar Kumar Jaisawal",
     role: "Marketing Head",
-    image: organizer4,
+    image: null,
     social: { linkedin: "https://linkedin.com/in/shivshankar-kumar-jaisawal-0228b8335",  github: "#" },
   },
 ];
@@ -50,7 +53,7 @@ const Team = () => {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
           {team.map((member, index) => (
             <motion.div
               key={member.name}
@@ -63,16 +66,22 @@ const Team = () => {
             >
               <motion.div
                 whileHover={{ scale: 1.05, rotate: 3 }}
-                className="relative w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-2 border-primary/50"
+                className="relative w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-2 border-primary/50 flex items-center justify-center bg-muted/30"
                 style={{
                   boxShadow: "0 0 20px hsl(var(--neon-cyan) / 0.3)",
                 }}
               >
-                <img
-                  src={member.image}
-                  alt={member.name}
-                  className="w-full h-full object-cover"
-                />
+                {member.image ? (
+                  <img
+                    src={member.image}
+                    alt={member.name}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center bg-muted/50 text-muted-foreground/50">
+                    <User className="w-16 h-16 text-primary/40" />
+                  </div>
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
               </motion.div>
 
