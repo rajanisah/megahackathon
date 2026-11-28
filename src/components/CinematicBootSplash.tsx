@@ -35,12 +35,21 @@ export const CinematicBootSplash: React.FC<CinematicBootSplashProps> = ({ onComp
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    // Play subtle startup cyber pulse
+    // Play cinematic futuristic startup boot sequence sound
     try {
-      sounds.playSuccess();
+      sounds.playBootSequence();
     } catch {
       // Audio autoplay policy fallback
     }
+
+    // Try playing sound upon first tap/click if browser blocked autoplay
+    const handleFirstTouch = () => {
+      try {
+        sounds.playBootSequence();
+      } catch {}
+      window.removeEventListener("pointerdown", handleFirstTouch);
+    };
+    window.addEventListener("pointerdown", handleFirstTouch, { once: true });
 
     // Background Canvas Particles & Circuit Lines
     const canvas = canvasRef.current;
