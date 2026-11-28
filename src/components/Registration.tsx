@@ -343,13 +343,8 @@ const Registration = () => {
       setNewMember({ name: "", email: "", phone: "", college: "", year: "", department: "" });
       toast({
         title: "Registration Successful!",
-        description: "Your registration has been saved to Google Forms! Redirecting...",
+        description: "Your registration has been submitted and saved to Google Forms!",
       });
-
-      // Redirect to payment page with registration ID
-      setTimeout(() => {
-        navigate('/payment', { state: { registrationId } });
-      }, 1500);
     } catch (error: any) {
       toast({
         title: "Registration Failed",
