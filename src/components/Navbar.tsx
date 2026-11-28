@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Volume2, VolumeX } from "lucide-react";
+import { sounds } from "@/utils/sounds";
 
 const navItems = [
   { name: "Home", href: "#home" },
@@ -13,6 +14,12 @@ const navItems = [
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [soundEnabled, setSoundEnabled] = useState(sounds.enabled);
+
+  const toggleSound = () => {
+    const newState = sounds.toggleSound();
+    setSoundEnabled(newState);
+  };
 
   return (
     <motion.nav
@@ -37,6 +44,8 @@ const Navbar = () => {
               <motion.a
                 key={item.name}
                 href={item.href}
+                onMouseEnter={() => sounds.playHover()}
+                onClick={() => sounds.playClick()}
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
@@ -46,8 +55,22 @@ const Navbar = () => {
                 {item.name}
               </motion.a>
             ))}
+
+            {/* Sound Toggle Button */}
+            <motion.button
+              onClick={toggleSound}
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+              title={soundEnabled ? "Mute Cyber FX" : "Unmute Cyber FX"}
+              className="p-2 rounded-full border border-primary/30 text-primary hover:bg-primary/10 transition-colors"
+            >
+              {soundEnabled ? <Volume2 size={18} /> : <VolumeX size={18} />}
+            </motion.button>
+
             <motion.a
               href="#register"
+              onMouseEnter={() => sounds.playHover()}
+              onClick={() => sounds.playClick()}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="neon-button text-sm py-2 px-4"

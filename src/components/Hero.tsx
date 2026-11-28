@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import CountdownTimer from "./CountdownTimer";
 import heroBg from "@/assets/hero-bg.jpg";
+import CyberSphereCanvas from "./CyberSphereCanvas";
+import { sounds } from "@/utils/sounds";
 
 const Hero = () => {
   return (
@@ -19,6 +21,9 @@ const Hero = () => {
       >
         <div className="absolute inset-0 bg-background/80" />
       </div>
+
+      {/* Interactive 3D Cyber Sphere Canvas */}
+      <CyberSphereCanvas />
 
       {/* Cyber Grid Overlay */}
       <div className="absolute inset-0 cyber-grid opacity-20 z-0" />
@@ -72,6 +77,8 @@ const Hero = () => {
           >
             <motion.a
               href="#register"
+              onMouseEnter={() => sounds.playHover()}
+              onClick={() => sounds.playClick()}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="neon-button"
@@ -80,6 +87,8 @@ const Hero = () => {
             </motion.a>
             <motion.a
               href="#about"
+              onMouseEnter={() => sounds.playHover()}
+              onClick={() => sounds.playClick()}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="neon-button-secondary"
