@@ -1,36 +1,41 @@
 import { motion } from "framer-motion";
 import { Linkedin, Github, User } from "lucide-react";
-import developerImg from "../assets/Professional Developer Portrait.png";
+import developerImg from "../assets/developer-square.png";
 
 const team = [
   {
     name: "Developer",
     role: "Lead Developer",
     image: developerImg,
+    imagePosition: "object-[center_15%]",
     social: { linkedin: "#", github: "#" },
   },
   {
     name: "Rahul Kumar Yadav",
     role: "Lead Organizer",
     image: null,
+    imagePosition: "object-center",
     social: { linkedin: "https://linkedin.com/in/rahul-kumar-yadav-909a95320", github: "https://github.com/rjrahulyadav" },
   },
   {
     name: "Aditya Chaurasiya",
     role: "Technical Head",
     image: null,
+    imagePosition: "object-center",
     social: { linkedin: "https://linkedin.com/in/adityachaurasiya7", github: "https://github.com/aditya84ya" },
   },
   {
     name: "Akash Adhikari",
     role: "Operations Lead",
     image: null,
+    imagePosition: "object-center",
     social: { linkedin: "https://linkedin.com/in/akash-adhikari-64a5a9328",  github: "https://github.com/akashahir798" },
   },
   {
     name: "Shivshankar Kumar Jaisawal",
     role: "Marketing Head",
     image: null,
+    imagePosition: "object-center",
     social: { linkedin: "https://linkedin.com/in/shivshankar-kumar-jaisawal-0228b8335",  github: "#" },
   },
 ];
@@ -75,7 +80,7 @@ const Team = () => {
                   <img
                     src={member.image}
                     alt={member.name}
-                    className="w-full h-full object-cover"
+                    className={`w-full h-full object-cover ${member.imagePosition || "object-center"}`}
                   />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center bg-muted/50 text-muted-foreground/50">
