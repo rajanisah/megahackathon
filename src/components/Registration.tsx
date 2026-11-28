@@ -399,7 +399,7 @@ const Registration = () => {
           <p className="text-primary font-bold tracking-widest text-sm uppercase mb-2 text-center">MEGA AI HACKATHON</p>
           <p className="section-subtitle text-center">
             Ready to take on the challenge? Register your team now and be part of Mega AI Hackathon 2026!
-            Open for students up to 3rd year.
+            Open for students from +2 to 3rd year Bachlor.
           </p>
         </motion.div>
 
@@ -411,7 +411,7 @@ const Registration = () => {
           className="max-w-2xl mx-auto"
         >
           {!submitted ? (
-            <div className="glow-card p-8">
+            <div className="glow-card p-4 sm:p-6 md:p-8">
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">

@@ -48,24 +48,24 @@ const CountdownTimer = ({ targetDate }: CountdownTimerProps) => {
   ];
 
   return (
-    <div className="flex flex-wrap justify-center gap-4">
+    <div className="grid grid-cols-4 gap-2 sm:gap-4 max-w-md sm:max-w-xl mx-auto px-2">
       {timeUnits.map((unit, index) => (
         <motion.div
           key={unit.label}
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: index * 0.1 }}
-          className="countdown-digit min-w-[80px] md:min-w-[100px]"
+          className="countdown-digit p-2 sm:p-4 text-center"
         >
           <motion.div
             key={unit.value}
             initial={{ y: -20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            className="font-display text-3xl md:text-5xl font-bold text-primary glow-text"
+            className="font-display text-2xl sm:text-3xl md:text-5xl font-bold text-primary glow-text"
           >
             {String(unit.value).padStart(2, "0")}
           </motion.div>
-          <div className="text-muted-foreground text-xs md:text-sm uppercase tracking-widest mt-1">
+          <div className="text-muted-foreground text-[10px] sm:text-xs md:text-sm uppercase tracking-widest mt-1 font-semibold">
             {unit.label}
           </div>
         </motion.div>

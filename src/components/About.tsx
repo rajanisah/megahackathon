@@ -38,7 +38,7 @@ const About = () => {
             About <span className="text-gradient">Mega AI Hackathon</span>
           </h2>
           <p className="section-subtitle">
-            Join the most anticipated Mega AI Hackathon of the year. Open to all students from 1st to 3rd year.
+            Join the most anticipated Mega AI Hackathon of the year. Open for students from +2 to 3rd year Bachlor.
             Showcase your skills, learn from experts, and build the future with AI.
           </p>
         </motion.div>

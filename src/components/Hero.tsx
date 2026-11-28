@@ -62,11 +62,13 @@ const Hero = () => {
             initial={{ y: 30, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.5, duration: 0.8 }}
-            className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-3xl mx-auto"
+            className="text-lg sm:text-xl md:text-2xl text-muted-foreground mb-8 max-w-3xl mx-auto px-2"
           >
-            The Ultimate Mega AI Hackathon Experience for Students up to 3rd Year.
+            The Ultimate Mega AI Hackathon Experience.
+            <br className="hidden sm:inline" />{" "}
+            <span className="text-foreground/90 font-medium">Open for students from +2 to 3rd year Bachlor.</span>
             <br />
-            <span className="text-primary">Build. Innovate. Win.</span>
+            <span className="text-primary font-bold">Build. Innovate. Win.</span>
           </motion.p>
 
           <motion.div
