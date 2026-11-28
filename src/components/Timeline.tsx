@@ -1,35 +1,47 @@
 import { motion } from "framer-motion";
-import { Calendar, Users, Code, FileCheck, Trophy } from "lucide-react";
+import { Calendar, Users, Code, FileCheck, Trophy, Sparkles, Presentation } from "lucide-react";
 
 const timelineEvents = [
   {
-    date: "Feb 6, 2026",
-    title: "Registration Opens",
-    description: "Start registering your team and prepare for the ultimate coding challenge.",
+    date: "Dec 1, 2026 • 11:59 PM",
+    title: "Registration Closes",
+    description: "Final deadline for team submissions and verification across colleges.",
     icon: Calendar,
   },
   {
-    date: "Feb 7, 2026",
-    title: "Team Selection Announced",
-    description: "Selected teams will be announced. Check your email for confirmation.",
+    date: "Dec 2, 2026 • 05:00 PM",
+    title: "Shortlisted Teams Announced",
+    description: "Top selected squads announced on dashboard with Slack/Discord access.",
     icon: Users,
   },
   {
-    date: "Feb 6, 2026",
-    title: "Problem Statements Released",
-    description: "Choose from 20+ industry-relevant problem statements.",
+    date: "Dec 3, 2026 • 06:00 PM",
+    title: "Problem Statements Revealed",
+    description: "Industry challenge tracks unlocked: Agentic AI, HealthTech, FinTech & Robotics.",
     icon: FileCheck,
   },
   {
-    date: "Feb 10, 2026",
-    title: "Hackathon Days",
-    description: "10 hours of non-stop coding, mentoring sessions, and workshops.",
+    date: "Dec 4, 2026 • 10:00 AM",
+    title: "Hackathon Kickoff & Coding Begins",
+    description: "Opening ceremony, mentor orientation, and official clock start for 10 hours of innovation.",
     icon: Code,
   },
   {
-    date: "Feb 10, 2026",
-    title: "Final Judging & Awards",
-    description: "Present your projects and win amazing prizes!",
+    date: "Dec 4, 2026 • 02:00 PM",
+    title: "Mid-Way Mentor Checkpoint",
+    description: "1-on-1 architecture review & feedback sessions with AI industry mentors.",
+    icon: Sparkles,
+  },
+  {
+    date: "Dec 4, 2026 • 06:00 PM",
+    title: "Final Pitch & Live Demos",
+    description: "Teams pitch live prototypes to our panel of judges and sponsors.",
+    icon: Presentation,
+  },
+  {
+    date: "Dec 4, 2026 • 08:00 PM",
+    title: "Grand Finale & Awards",
+    description: "Celebration, cash prize distribution, certificates, and closing keynote.",
     icon: Trophy,
   },
 ];

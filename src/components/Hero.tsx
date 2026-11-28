@@ -43,7 +43,7 @@ const Hero = () => {
             className="mb-6"
           >
             <span className="inline-block px-4 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary font-display text-sm tracking-widest">
-              FEBRUARY 2026 • REGISTER NOW
+              DECEMBER 4, 2026 • 10:00 AM • REGISTER NOW
             </span>
           </motion.div>
 
@@ -108,7 +108,7 @@ const Hero = () => {
             <p className="text-muted-foreground mb-4 font-display tracking-widest text-sm">
               EVENT STARTS IN
             </p>
-            <CountdownTimer targetDate="2026-02-10T08:30:00" />
+            <CountdownTimer targetDate="2026-12-04T10:00:00" />
           </motion.div>
         </motion.div>
       </div>
