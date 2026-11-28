@@ -26,14 +26,38 @@ const problemDomains = [
   "Open Innovation",
 ];
 
+const yearOptions = [
+  { value: "+2", label: "+2 College / High School" },
+  { value: "1st Year", label: "1st Year" },
+  { value: "2nd Year", label: "2nd Year" },
+  { value: "3rd Year", label: "3rd Year" },
+  { value: "4th Year", label: "4th Year" },
+];
+
+const departmentOptions = [
+  "+2 College",
+  "CSE",
+  "AIML",
+  "CSD",
+  "IT",
+  "ECE",
+  "EEE",
+  "CIVIL",
+  "AIDS",
+  "MECH",
+  "Other",
+];
+
 const GOOGLE_FORM_ACTION_URL =
   "https://docs.google.com/forms/d/e/1FAIpQLSdT7H39iY2Qib3zh4SQDGGLUkW_oiM-W5-SRsixSte5APu1tg/formResponse";
 
 const formatYearForGoogleForm = (year: string) => {
-  if (year === "1") return "1st Year";
-  if (year === "2") return "2nd Year";
-  if (year === "3") return "3rd Year";
-  return `${year} Year`;
+  if (year === "+2") return "+2";
+  if (year === "1" || year === "1st Year") return "1st Year";
+  if (year === "2" || year === "2nd Year") return "2nd Year";
+  if (year === "3" || year === "3rd Year") return "3rd Year";
+  if (year === "4" || year === "4th Year") return "4th Year";
+  return year;
 };
 
 const submitToGoogleForms = async (
@@ -160,7 +184,7 @@ const Registration = () => {
   const isValidEmail = (value: string) => /.+@.+\..+/.test(value.trim());
   const isValidPhone = (value: string) => /^\+?\d{10,15}$/.test(value.trim());
   const isValidName = (value: string) => /^[A-Za-z][A-Za-z\s.'-]{1,}$/.test(value.trim());
-  const isValidYear = (value: string) => ["1", "2", "3"].includes(value.trim());
+  const isValidYear = (value: string) => ["+2", "1", "2", "3", "4", "1st Year", "2nd Year", "3rd Year", "4th Year"].includes(value.trim());
   const sanitizeName = (value: string) => value.replace(/[^A-Za-z\s.'-]/g, "");
 
   const handleChange = (field: string, value: string) => {
@@ -232,7 +256,7 @@ const Registration = () => {
     }
 
     if (!isValidYear(formData.year)) {
-      toast({ title: "Invalid leader year", description: "Choose year 1, 2 or 3.", variant: "destructive" });
+      toast({ title: "Invalid leader year", description: "Please select a valid year of study.", variant: "destructive" });
       return null;
     }
 
@@ -259,7 +283,7 @@ const Registration = () => {
         return null;
       }
       if (!isValidYear(member.year)) {
-        toast({ title: "Invalid member year", description: "Choose year 1, 2 or 3.", variant: "destructive" });
+        toast({ title: "Invalid member year", description: "Please select a valid year of study for each member.", variant: "destructive" });
         return null;
       }
     }
@@ -472,12 +496,14 @@ const Registration = () => {
                       onValueChange={(value) => handleChange("year", value)}
                     >
                       <SelectTrigger className="bg-input border-border">
-                        <SelectValue placeholder="Select year" />
+                        <SelectValue placeholder="Choose year" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="1">1st Year</SelectItem>
-                        <SelectItem value="2">2nd Year</SelectItem>
-                        <SelectItem value="3">3rd Year</SelectItem>
+                        {yearOptions.map((opt) => (
+                          <SelectItem key={opt.value} value={opt.value}>
+                            {opt.label}
+                          </SelectItem>
+                        ))}
                       </SelectContent>
                     </Select>
                   </div>
@@ -492,21 +518,14 @@ const Registration = () => {
                     onValueChange={(value) => handleChange("department", value)}
                   >
                     <SelectTrigger className="bg-input border-border">
-                      <SelectValue placeholder="Select department" />
+                      <SelectValue placeholder="Choose department" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="CSE">CSE</SelectItem>
-                      <SelectItem value="AIML">AIML</SelectItem>
-                      <SelectItem value="CSD">CSD</SelectItem>
-                      <SelectItem value="CSBS">CSBE</SelectItem>
-                      <SelectItem value="SCE">IT</SelectItem>
-                      <SelectItem value="ECE">ECE</SelectItem>
-                      <SelectItem value="IT">BME</SelectItem>
-                      <SelectItem value="EEE">EEE</SelectItem>
-                      <SelectItem value="AIDS">CIVIL</SelectItem>
-                      <SelectItem value="CIVIL">AIDS</SelectItem>
-                      <SelectItem value="MEC">MEC</SelectItem>
-                      <SelectItem value="MECH">MECH</SelectItem>
+                      {departmentOptions.map((dept) => (
+                        <SelectItem key={dept} value={dept}>
+                          {dept}
+                        </SelectItem>
+                      ))}
                     </SelectContent>
                   </Select>
                 </div>
@@ -605,12 +624,14 @@ const Registration = () => {
                           <Label className="text-foreground">Year</Label>
                           <Select value={newMember.year} onValueChange={(value) => setNewMember((prev) => ({ ...prev, year: value }))}>
                             <SelectTrigger className="bg-input border-border">
-                              <SelectValue placeholder="Select year" />
+                              <SelectValue placeholder="Choose year" />
                             </SelectTrigger>
                             <SelectContent>
-                              <SelectItem value="1">1st Year</SelectItem>
-                              <SelectItem value="2">2nd Year</SelectItem>
-                              <SelectItem value="3">3rd Year</SelectItem>
+                              {yearOptions.map((opt) => (
+                                <SelectItem key={opt.value} value={opt.value}>
+                                  {opt.label}
+                                </SelectItem>
+                              ))}
                             </SelectContent>
                           </Select>
                         </div>
@@ -618,21 +639,14 @@ const Registration = () => {
                           <Label className="text-foreground">Department</Label>
                           <Select value={newMember.department} onValueChange={(value) => setNewMember((prev) => ({ ...prev, department: value }))}>
                             <SelectTrigger className="bg-input border-border">
-                              <SelectValue placeholder="Select department" />
+                              <SelectValue placeholder="Choose department" />
                             </SelectTrigger>
                             <SelectContent>
-                              <SelectItem value="CSE">CSE</SelectItem>
-                              <SelectItem value="AIML">AIML</SelectItem>
-                              <SelectItem value="CSD">CSD</SelectItem>
-                              <SelectItem value="CSBE">CSBE</SelectItem>
-                              <SelectItem value="IT">IT</SelectItem>
-                              <SelectItem value="ECE">ECE</SelectItem>
-                              <SelectItem value="BME">BME</SelectItem>
-                              <SelectItem value="EEE">EEE</SelectItem>
-                              <SelectItem value="CIVIL">CIVIL</SelectItem>
-                              <SelectItem value="AIDS">AIDS</SelectItem>
-                              <SelectItem value="MEC">MEC</SelectItem>
-                              <SelectItem value="MECH">MECH</SelectItem>
+                              {departmentOptions.map((dept) => (
+                                <SelectItem key={dept} value={dept}>
+                                  {dept}
+                                </SelectItem>
+                              ))}
                             </SelectContent>
                           </Select>
                         </div>
