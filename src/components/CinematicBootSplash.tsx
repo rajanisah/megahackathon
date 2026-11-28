@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Volume2, VolumeX } from "lucide-react";
 import { sounds } from "@/utils/sounds";
 
 interface CinematicBootSplashProps {
@@ -19,7 +20,17 @@ export const CinematicBootSplash: React.FC<CinematicBootSplashProps> = ({ onComp
   const [logIndex, setLogIndex] = useState(0);
   const [isFinished, setIsFinished] = useState(false);
   const [shouldRender, setShouldRender] = useState(true);
+  const [soundActive, setSoundActive] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  const startAudioSafely = () => {
+    try {
+      sounds.playBootSequence();
+      setSoundActive(true);
+    } catch (e) {
+      console.warn("Audio trigger waiting for interaction", e);
+    }
+  };
 
   useEffect(() => {
     // Check prefers-reduced-motion
@@ -35,30 +46,18 @@ export const CinematicBootSplash: React.FC<CinematicBootSplashProps> = ({ onComp
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    // Play loud cinematic futuristic startup boot sequence sound
-    const triggerAudio = () => {
-      try {
-        sounds.playBootSequence();
-      } catch (e) {
-        console.warn("Autoplay audio blocked by browser policy, waiting for interaction", e);
-      }
-    };
-
-    triggerAudio();
+    // Play loud cinematic futuristic startup boot sequence sound immediately
+    startAudioSafely();
 
     // Trigger on any initial user pointer interaction (click, tap, move, touch) to unlock browser audio policy immediately
     const handleUnlockAudio = () => {
-      triggerAudio();
-      window.removeEventListener("pointerdown", handleUnlockAudio);
-      window.removeEventListener("touchstart", handleUnlockAudio);
-      window.removeEventListener("click", handleUnlockAudio);
-      window.removeEventListener("keydown", handleUnlockAudio);
+      startAudioSafely();
     };
 
-    window.addEventListener("pointerdown", handleUnlockAudio, { once: true });
-    window.addEventListener("touchstart", handleUnlockAudio, { once: true });
-    window.addEventListener("click", handleUnlockAudio, { once: true });
-    window.addEventListener("keydown", handleUnlockAudio, { once: true });
+    window.addEventListener("pointerdown", handleUnlockAudio);
+    window.addEventListener("touchstart", handleUnlockAudio);
+    window.addEventListener("click", handleUnlockAudio);
+    window.addEventListener("keydown", handleUnlockAudio);
 
     // Background Canvas Particles & Circuit Lines
     const canvas = canvasRef.current;
@@ -214,13 +213,36 @@ export const CinematicBootSplash: React.FC<CinematicBootSplashProps> = ({ onComp
           {/* Vignette & Radial Cyan-Magenta Ambient Glow */}
           <div className="absolute inset-0 bg-radial-gradient from-primary/10 via-background/80 to-[#030712] pointer-events-none z-0" />
 
-          {/* Top HUD Coordinates */}
-          <div className="absolute top-6 left-6 right-6 flex justify-between items-center text-[10px] sm:text-xs font-mono tracking-widest text-primary/60 pointer-events-none z-10">
+          {/* Top HUD Coordinates & Instant Audio Enabler */}
+          <div className="absolute top-6 left-6 right-6 flex justify-between items-center text-[10px] sm:text-xs font-mono tracking-widest text-primary/60 z-30">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-primary animate-ping" />
               <span>MEGA_AI_SYS // 27.671°N 85.318°E</span>
             </div>
-            <div className="hidden sm:block">STATUS: BOOT_SEQUENCE_ACTIVE</div>
+
+            {/* Tap for Sound Indicator / Unmute Pill */}
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={(e) => {
+                e.stopPropagation();
+                startAudioSafely();
+              }}
+              className="flex items-center gap-1.5 px-3 py-1 rounded-full border border-primary/50 bg-primary/10 text-primary hover:bg-primary/20 transition-colors cursor-pointer text-[10px] tracking-wider"
+            >
+              {soundActive ? (
+                <>
+                  <Volume2 size={13} className="text-primary animate-pulse" />
+                  <span>AUDIO ACTIVE</span>
+                </>
+              ) : (
+                <>
+                  <VolumeX size={13} className="text-secondary animate-bounce" />
+                  <span className="text-secondary font-bold">CLICK FOR SOUND</span>
+                </>
+              )}
+            </motion.button>
+
             <div>BUILD 2026.12.04</div>
           </div>
 
