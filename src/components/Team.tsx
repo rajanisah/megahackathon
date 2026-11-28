@@ -8,35 +8,35 @@ const team = [
     role: "Lead Developer",
     image: developerImg,
     imagePosition: "object-[center_15%]",
-    social: { linkedin: "https://github.com/rajanisah", github: "https://github.com/rajanisah" },
+    social: { github: "https://github.com/rajanisah/" },
   },
   {
     name: "",
     role: "Lead Organizer",
     image: null,
     imagePosition: "object-center",
-    social: { linkedin: "https://linkedin.com/in/rahul-kumar-yadav-909a95320", github: "https://github.com/rjrahulyadav" },
+    social: {},
   },
   {
     name: "",
     role: "Technical Head",
     image: null,
     imagePosition: "object-center",
-    social: { linkedin: "https://linkedin.com/in/adityachaurasiya7", github: "https://github.com/aditya84ya" },
+    social: {},
   },
   {
     name: "",
     role: "Operations Lead",
     image: null,
     imagePosition: "object-center",
-    social: { linkedin: "https://linkedin.com/in/akash-adhikari-64a5a9328",  github: "https://github.com/akashahir798" },
+    social: {},
   },
   {
     name: "",
     role: "Marketing Head",
     image: null,
     imagePosition: "object-center",
-    social: { linkedin: "https://linkedin.com/in/shivshankar-kumar-jaisawal-0228b8335",  github: "#" },
+    social: {},
   },
 ];
 
@@ -107,20 +107,29 @@ const Team = () => {
                 )}
               </div>
 
-              <div className="flex justify-center gap-4 mt-auto pt-2">
-                {[
-                  { icon: Linkedin, target:"_blank", href: member.social.linkedin },
-                  { icon: Github, target:"_blank", href: member.social.github },
-                ].map((social, i) => (
+              <div className="flex justify-center gap-4 mt-auto pt-2 min-h-[40px]">
+                {member.social?.linkedin && (
                   <motion.a
-                    key={i}
-                    href={social.href}
+                    href={member.social.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
                     whileHover={{ scale: 1.2, y: -3 }}
                     className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
                   >
-                    <social.icon className="w-4 h-4" />
+                    <Linkedin className="w-4 h-4" />
                   </motion.a>
-                ))}
+                )}
+                {member.social?.github && (
+                  <motion.a
+                    href={member.social.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    whileHover={{ scale: 1.2, y: -3 }}
+                    className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
+                  >
+                    <Github className="w-4 h-4" />
+                  </motion.a>
+                )}
               </div>
             </motion.div>
           ))}
