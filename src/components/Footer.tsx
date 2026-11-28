@@ -77,10 +77,7 @@ const Footer = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-muted-foreground text-sm">
-            © 2026 Zaya Code Hub. All rights reserved.
-          </p>
+        <div className="pt-8 border-t border-border flex flex-col md:flex-row justify-center items-center gap-4">
           <p className="text-muted-foreground text-sm flex items-center gap-2">
             Made with <Heart className="w-4 h-4 text-secondary animate-pulse" /> by the Mega AI Hackathon Team
           </p>
