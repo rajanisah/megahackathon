@@ -313,23 +313,28 @@ const Registration = () => {
       // 1. Submit directly to Google Form so responses are stored in Google Sheets / Google Forms
       await submitToGoogleForms(formData, teamMembers);
 
-      // 2. Also save to Supabase/Firebase for Admin dashboard & Payment tracking
-      const result = await addRegistration({
-        teamName: formData.teamName,
-        leaderName: formData.leaderName,
-        email: formData.email,
-        phone: formData.phone,
-        college: formData.college,
-        year: formData.year,
-        department: formData.department,
-        members: allMembers,
-        problemStatement: formData.problemDomain,
-        problemDomain: formData.problemDomain,
-        submittedAt: new Date(),
-      });
+      // 2. Also attempt saving to Supabase for Admin dashboard & Payment tracking (without failing if Supabase is offline)
+      let registrationId = `reg_${Date.now()}`;
+      try {
+        const result = await addRegistration({
+          teamName: formData.teamName,
+          leaderName: formData.leaderName,
+          email: formData.email,
+          phone: formData.phone,
+          college: formData.college,
+          year: formData.year,
+          department: formData.department,
+          members: allMembers,
+          problemStatement: formData.problemDomain,
+          problemDomain: formData.problemDomain,
+          submittedAt: new Date(),
+        });
 
-      if (!result.success) {
-        throw new Error(result.error || 'Unable to submit registration');
+        if (result?.success && result.id) {
+          registrationId = result.id;
+        }
+      } catch (dbError) {
+        console.warn("Supabase backup sync error (data safely submitted to Google Form):", dbError);
       }
 
       setSubmitted(true);
@@ -338,12 +343,12 @@ const Registration = () => {
       setNewMember({ name: "", email: "", phone: "", college: "", year: "", department: "" });
       toast({
         title: "Registration Successful!",
-        description: "Saved to Google Forms! Redirecting to payment page...",
+        description: "Your registration has been saved to Google Forms! Redirecting...",
       });
 
       // Redirect to payment page with registration ID
       setTimeout(() => {
-        navigate('/payment', { state: { registrationId: result.id } });
+        navigate('/payment', { state: { registrationId } });
       }, 1500);
     } catch (error: any) {
       toast({
