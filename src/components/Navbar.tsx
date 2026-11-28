@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Menu, X, Volume2, VolumeX } from "lucide-react";
 import { sounds } from "@/utils/sounds";
 
@@ -15,6 +15,10 @@ const navItems = [
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(sounds.enabled);
+
+  useEffect(() => {
+    setSoundEnabled(sounds.enabled);
+  }, []);
 
   const toggleSound = () => {
     const newState = sounds.toggleSound();
