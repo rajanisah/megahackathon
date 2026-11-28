@@ -35,21 +35,30 @@ export const CinematicBootSplash: React.FC<CinematicBootSplashProps> = ({ onComp
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    // Play cinematic futuristic startup boot sequence sound
-    try {
-      sounds.playBootSequence();
-    } catch {
-      // Audio autoplay policy fallback
-    }
-
-    // Try playing sound upon first tap/click if browser blocked autoplay
-    const handleFirstTouch = () => {
+    // Play loud cinematic futuristic startup boot sequence sound
+    const triggerAudio = () => {
       try {
         sounds.playBootSequence();
-      } catch {}
-      window.removeEventListener("pointerdown", handleFirstTouch);
+      } catch (e) {
+        console.warn("Autoplay audio blocked by browser policy, waiting for interaction", e);
+      }
     };
-    window.addEventListener("pointerdown", handleFirstTouch, { once: true });
+
+    triggerAudio();
+
+    // Trigger on any initial user pointer interaction (click, tap, move, touch) to unlock browser audio policy immediately
+    const handleUnlockAudio = () => {
+      triggerAudio();
+      window.removeEventListener("pointerdown", handleUnlockAudio);
+      window.removeEventListener("touchstart", handleUnlockAudio);
+      window.removeEventListener("click", handleUnlockAudio);
+      window.removeEventListener("keydown", handleUnlockAudio);
+    };
+
+    window.addEventListener("pointerdown", handleUnlockAudio, { once: true });
+    window.addEventListener("touchstart", handleUnlockAudio, { once: true });
+    window.addEventListener("click", handleUnlockAudio, { once: true });
+    window.addEventListener("keydown", handleUnlockAudio, { once: true });
 
     // Background Canvas Particles & Circuit Lines
     const canvas = canvasRef.current;

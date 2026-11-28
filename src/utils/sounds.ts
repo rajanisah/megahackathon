@@ -112,6 +112,10 @@ class SoundEffectsManager {
   /**
    * Cinematic Futuristic AI Boot-Up Sci-Fi Drone & Synthesized Power Chime
    */
+  /**
+   * Loud Cinematic Cyberpunk AI Hacking & Loading Audio
+   * Booming sub-bass drop, heavy cyber distortion, data telemetry bursts, and resonant laser sweep
+   */
   playBootSequence() {
     if (!this.enabled) return;
     try {
@@ -120,68 +124,107 @@ class SoundEffectsManager {
 
       const now = this.ctx.currentTime;
 
-      // 1. Deep Sub Bass Cyber Swell (Rising Power Drone)
-      const subOsc = this.ctx.createOscillator();
-      const subGain = this.ctx.createGain();
+      // 1. MASSIVE SUB DROP & HEAVY BASS IMPACT (Booming 808-style hit)
+      const bassOsc = this.ctx.createOscillator();
+      const bassGain = this.ctx.createGain();
 
-      subOsc.type = "sawtooth";
-      subOsc.frequency.setValueAtTime(45, now);
-      subOsc.frequency.exponentialRampToValueAtTime(140, now + 1.2);
-      subOsc.frequency.exponentialRampToValueAtTime(220, now + 2.0);
+      bassOsc.type = "sine";
+      bassOsc.frequency.setValueAtTime(160, now);
+      bassOsc.frequency.exponentialRampToValueAtTime(35, now + 0.45);
+      bassOsc.frequency.exponentialRampToValueAtTime(28, now + 2.2);
 
-      // Lowpass filter for smooth rich cinematic warmth
-      const filter = this.ctx.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.setValueAtTime(120, now);
-      filter.frequency.exponentialRampToValueAtTime(800, now + 1.8);
+      bassGain.gain.setValueAtTime(0.7, now);
+      bassGain.gain.exponentialRampToValueAtTime(0.001, now + 2.4);
 
-      subGain.gain.setValueAtTime(0.01, now);
-      subGain.gain.linearRampToValueAtTime(0.14, now + 0.8);
-      subGain.gain.exponentialRampToValueAtTime(0.001, now + 2.2);
+      bassOsc.connect(bassGain);
+      bassGain.connect(this.ctx.destination);
 
-      subOsc.connect(filter);
-      filter.connect(subGain);
-      subGain.connect(this.ctx.destination);
+      bassOsc.start(now);
+      bassOsc.stop(now + 2.4);
 
-      subOsc.start(now);
-      subOsc.stop(now + 2.2);
+      // 2. INDUSTRIAL DISTORTION / POWER SWELL DRONE
+      const droneOsc = this.ctx.createOscillator();
+      const droneGain = this.ctx.createGain();
+      const droneFilter = this.ctx.createBiquadFilter();
 
-      // 2. High-Tech Shimmering Digital Harmonic Chimes
-      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
-        if (!this.ctx) return;
-        const noteOsc = this.ctx.createOscillator();
-        const noteGain = this.ctx.createGain();
+      droneOsc.type = "sawtooth";
+      droneOsc.frequency.setValueAtTime(55, now);
+      droneOsc.frequency.linearRampToValueAtTime(110, now + 1.2);
+      droneOsc.frequency.linearRampToValueAtTime(220, now + 2.2);
 
-        noteOsc.type = "sine";
-        noteOsc.frequency.setValueAtTime(freq, now + 0.4 + i * 0.18);
+      droneFilter.type = "bandpass";
+      droneFilter.frequency.setValueAtTime(200, now);
+      droneFilter.frequency.exponentialRampToValueAtTime(1200, now + 2.0);
+      droneFilter.Q.setValueAtTime(3.5, now);
 
-        noteGain.gain.setValueAtTime(0.0001, now);
-        noteGain.gain.setValueAtTime(0.035, now + 0.4 + i * 0.18);
-        noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.5 + i * 0.18);
+      droneGain.gain.setValueAtTime(0.05, now);
+      droneGain.gain.linearRampToValueAtTime(0.35, now + 1.2);
+      droneGain.gain.exponentialRampToValueAtTime(0.001, now + 2.3);
 
-        noteOsc.connect(noteGain);
-        noteGain.connect(this.ctx.destination);
+      droneOsc.connect(droneFilter);
+      droneFilter.connect(droneGain);
+      droneGain.connect(this.ctx.destination);
 
-        noteOsc.start(now + 0.4 + i * 0.18);
-        noteOsc.stop(now + 1.5 + i * 0.18);
-      });
+      droneOsc.start(now);
+      droneOsc.stop(now + 2.3);
 
-      // 3. Final Cyber System Online Pulse (Tuned at 1.9s)
-      const finishOsc = this.ctx.createOscillator();
-      const finishGain = this.ctx.createGain();
-      finishOsc.type = "sine";
-      finishOsc.frequency.setValueAtTime(880, now + 1.9);
-      finishOsc.frequency.exponentialRampToValueAtTime(1760, now + 2.2);
+      // 3. RAPID CYBER HACKING DATA TELEMETRY (Rhythmic digital clicks & bleeps)
+      for (let i = 0; i < 14; i++) {
+        const timeOffset = 0.2 + i * 0.12;
+        const clickOsc = this.ctx.createOscillator();
+        const clickGain = this.ctx.createGain();
 
-      finishGain.gain.setValueAtTime(0.0001, now);
-      finishGain.gain.setValueAtTime(0.08, now + 1.9);
-      finishGain.gain.exponentialRampToValueAtTime(0.001, now + 2.4);
+        clickOsc.type = i % 2 === 0 ? "square" : "triangle";
+        const freqs = [1200, 1800, 2400, 3200, 950, 1500, 2800];
+        clickOsc.frequency.setValueAtTime(freqs[i % freqs.length], now + timeOffset);
 
-      finishOsc.connect(finishGain);
-      finishGain.connect(this.ctx.destination);
+        clickGain.gain.setValueAtTime(0.001, now);
+        clickGain.gain.setValueAtTime(0.12, now + timeOffset);
+        clickGain.gain.exponentialRampToValueAtTime(0.0001, now + timeOffset + 0.045);
 
-      finishOsc.start(now + 1.9);
-      finishOsc.stop(now + 2.4);
+        clickOsc.connect(clickGain);
+        clickGain.connect(this.ctx.destination);
+
+        clickOsc.start(now + timeOffset);
+        clickOsc.stop(now + timeOffset + 0.05);
+      }
+
+      // 4. SCI-FI LASER SWEEP & POWER CHARGE (Dramatic upward laser riser)
+      const sweepOsc = this.ctx.createOscillator();
+      const sweepGain = this.ctx.createGain();
+
+      sweepOsc.type = "sawtooth";
+      sweepOsc.frequency.setValueAtTime(250, now + 0.8);
+      sweepOsc.frequency.exponentialRampToValueAtTime(2400, now + 2.1);
+
+      sweepGain.gain.setValueAtTime(0.001, now);
+      sweepGain.gain.setValueAtTime(0.18, now + 0.8);
+      sweepGain.gain.linearRampToValueAtTime(0.3, now + 1.9);
+      sweepGain.gain.exponentialRampToValueAtTime(0.001, now + 2.4);
+
+      sweepOsc.connect(sweepGain);
+      sweepGain.connect(this.ctx.destination);
+
+      sweepOsc.start(now + 0.8);
+      sweepOsc.stop(now + 2.4);
+
+      // 5. FINAL "SYSTEM ONLINE" SONIC BOOM CLIMAX (at 2.0s mark)
+      const climaxOsc = this.ctx.createOscillator();
+      const climaxGain = this.ctx.createGain();
+
+      climaxOsc.type = "triangle";
+      climaxOsc.frequency.setValueAtTime(880, now + 2.0);
+      climaxOsc.frequency.exponentialRampToValueAtTime(1760, now + 2.3);
+
+      climaxGain.gain.setValueAtTime(0.001, now);
+      climaxGain.gain.setValueAtTime(0.35, now + 2.0);
+      climaxGain.gain.exponentialRampToValueAtTime(0.001, now + 2.6);
+
+      climaxOsc.connect(climaxGain);
+      climaxGain.connect(this.ctx.destination);
+
+      climaxOsc.start(now + 2.0);
+      climaxOsc.stop(now + 2.6);
     } catch {
       // Audio context silenced
     }
